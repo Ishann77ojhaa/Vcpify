@@ -1,6 +1,12 @@
 import { useNavigate, useParams } from "react-router-dom"
 import { dummyMeetingDetails, dummyUser } from "../assets/asset";
 import { useCallback, useState } from "react";
+import VideoGrid from "../components/meeting/VideoGrid";
+import useWebRTC from "../hooks/useWebRTC";
+import ChatPannel from "../components/meeting/chatPannel";
+import ControlBar from "../components/meeting/ControlBar"
+import { useChat } from "../hooks/useChat";
+import ParticipantList from "../components/meeting/ParticipantList";
 
 const MeetingRoom = () => {
   const {meetingId} = useParams();
@@ -14,6 +20,13 @@ const MeetingRoom = () => {
   const handleMeetingEnded = useCallback(()=>{
     navigate("/dashboard")
   },[navigate])
+
+  //Initialize web RTC
+  const {localStream, remoteUsers, audioEnabled, videoEnabled, toogleAudio, toogleVideo, endMeeting}
+   = useWebRTC(meetingId, userdata, handleMeetingEnded)
+
+   //Initialize chat
+   const {messages, sendMessage, unreadCount, isChatOpen, toogleChat} = useChat(meetingId, userdata)
 
   const isHost = true;
 
@@ -45,16 +58,54 @@ const MeetingRoom = () => {
 {/* Main Content Area(Video Grid + Side penels) */}
 <div className="flex-1 flex overflow-hidden relative">
   
-</div>
 
 {/* Video Grid Center */}
+<VideoGrid
+localStream={localStream}
+localUser={userdata}
+remoteUsers={remoteUsers}
+audioEnabled={audioEnabled}
+videoEnabled={videoEnabled}/>
 
 {/* In-Meeting Chat Drawer */}
+<ChatPannel 
+isOpen={isChatOpen}
+onClose={toogleChat}
+messages={messages}
+onSendMessage={sendMessage}
+currentUser={userdata}/>
 
 {/* Participants Drawer */}
+<ParticipantList 
+isOpen={isParticipantsOpen}
+onClose={()=>setIsParticipantsOpen(false)}
+localUser={userdata}
+localAudio={audioEnabled}
+localVideo={videoEnabled}
+remoteUsers={remoteUsers}
+meetingHostId={dummyUser.id}/>
+
+
+</div>
 
 {/* Bottom Floating Control Bar */}
-    </div>
+<ControlBar
+roomId={meetingId || dummyMeetingDetails.meetingId}
+audioEnabled={audioEnabled}
+videoEnabled={videoEnabled}
+onToogleAudio={toogleAudio}
+onToogleVideo={toogleVideo}
+onToogleChat={toogleChat}
+onToogleParticipants={()=> setIsParticipantsOpen((prev)=> !prev)}
+isChatOpen={isChatOpen}
+isParticipantsOpen={isParticipantsOpen}
+unreadCount={unreadCount}
+participantCount={1 + remoteUsers.length}
+isHost={isHost}
+onLeave={handleLeave}
+onEndMeeting={handleEndMeeting}
+/>
+</div>
   )
 }
 

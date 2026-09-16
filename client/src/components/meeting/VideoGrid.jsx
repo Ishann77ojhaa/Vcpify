@@ -1,3 +1,5 @@
+import VideoTile from "./VideoTile"
+
 const VideoGrid = ({localStream, localUser, remoteUsers, audioEnabled, videoEnabled}) => {
     const totalParticipants = 1 + remoteUsers.length
 
@@ -15,9 +17,24 @@ const VideoGrid = ({localStream, localUser, remoteUsers, audioEnabled, videoEnab
         <div className={`w-full grid gap-4 ${getGridClass()} aspect-video max-h-[calc(100vh-140px)] transition-all duration-300`}> 
 
   {/* Local User Tile */}
-  
+  <VideoTile stream={localStream}
+  name={localUser?.name || "You"}
+  isLocal = {true}
+  audioEnabled = {audioEnabled}
+  videoEnabled = {videoEnabled}/>
 
-        </div>
+  {/* Remote Users Tiles */}
+  {remoteUsers.map((remote)=>(
+  <VideoTile
+  key={remote.socketId}
+  stream={remote.stream}
+  name={remote.userName}
+  isLocal={false}
+  audioEnabled={remote.audioEnabled}
+  videoEnabled={remote.videoEnabled}/>
+  ))}
+
+  </div>
 
 
     </div>
