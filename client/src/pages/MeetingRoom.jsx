@@ -3,7 +3,7 @@ import { dummyMeetingDetails, dummyUser } from "../assets/asset";
 import { useCallback, useState } from "react";
 import VideoGrid from "../components/meeting/VideoGrid";
 import useWebRTC from "../hooks/useWebRTC";
-import ChatPannel from "../components/meeting/chatPannel";
+import ChatPannel from "../components/meeting/ChatPannel";
 import ControlBar from "../components/meeting/ControlBar"
 import { useChat } from "../hooks/useChat";
 import ParticipantList from "../components/meeting/ParticipantList";
@@ -22,20 +22,20 @@ const MeetingRoom = () => {
   },[navigate])
 
   //Initialize web RTC
-  const {localStream, remoteUsers, audioEnabled, videoEnabled, toogleAudio, toogleVideo, endMeeting}
+  const {localStream, remoteUsers, audioEnabled, videoEnabled, toggleAudio, toggleVideo, endMeeting}
    = useWebRTC(meetingId, userdata, handleMeetingEnded)
 
    //Initialize chat
-   const {messages, sendMessage, unreadCount, isChatOpen, toogleChat} = useChat(meetingId, userdata)
+   const {messages, sendMessage, unreadCount, isChatOpen, toggleChat} = useChat(meetingId, userdata)
 
   const isHost = true;
 
   const handleLeave = () =>{
-
+      navigate("/dashboard");
   }
 
   const handleEndMeeting = () =>{
-
+    endMeeting();
   }
   return (
     <div className="h-screen w-screen bg-slate-100 text-slate-900
@@ -70,7 +70,7 @@ videoEnabled={videoEnabled}/>
 {/* In-Meeting Chat Drawer */}
 <ChatPannel 
 isOpen={isChatOpen}
-onClose={toogleChat}
+onClose={toggleChat}
 messages={messages}
 onSendMessage={sendMessage}
 currentUser={userdata}/>
@@ -93,10 +93,10 @@ meetingHostId={dummyUser.id}/>
 roomId={meetingId || dummyMeetingDetails.meetingId}
 audioEnabled={audioEnabled}
 videoEnabled={videoEnabled}
-onToogleAudio={toogleAudio}
-onToogleVideo={toogleVideo}
-onToogleChat={toogleChat}
-onToogleParticipants={()=> setIsParticipantsOpen((prev)=> !prev)}
+onToggleAudio={toggleAudio}
+onToggleVideo={toggleVideo}
+onToggleChat={toggleChat}
+onToggleParticipants={()=> setIsParticipantsOpen((prev)=> !prev)}
 isChatOpen={isChatOpen}
 isParticipantsOpen={isParticipantsOpen}
 unreadCount={unreadCount}

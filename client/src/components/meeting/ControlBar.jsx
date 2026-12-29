@@ -16,9 +16,10 @@ const ControlBar = ({
   roomId,
   audioEnabled,
   videoEnabled,
-  ontoggleAudio,
-  ontoggleChat,
-  ontoggleParticipants,
+  onToggleAudio,
+  onToggleVideo,
+  onToggleChat,
+  onToggleParticipants,
   isChatOpen,
   isParticipantsOpen,
   unreadCount,
@@ -67,7 +68,7 @@ text-xs font-medium cursor-pointer transition-all"
       <div className="flex items-center gap-3 mx-auto sm:mx-0">
         {/* Audio toggle */}
         <button
-          onClick={ontoggleAudio}
+          onClick={onToggleAudio}
           className={`p-3.5 rounded-2xl transition-all cursor-pointer border ${
             audioEnabled
               ? "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
@@ -85,7 +86,7 @@ text-xs font-medium cursor-pointer transition-all"
 
         {/* Video toggle */}
         <button
-          onClick={ontoggleVideo}
+          onClick={onToggleVideo}
           className={`p-3.5 rounded-2xl transition-all cursor-pointer border ${
             videoEnabled
               ? "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
@@ -103,8 +104,8 @@ text-xs font-medium cursor-pointer transition-all"
 
         {/* Chat toggle */}
         <button
-          onClick={ontoggleChat}
-          className={`relativep-3.5 rounded-2xl transition-all cursor-pointer border ${
+          onClick={onToggleChat}
+          className={`relative p-3.5 rounded-2xl transition-all cursor-pointer border ${
             isChatOpen
               ? "bg-primary text-white border-primary b shadow-md shadow-primary/20"
               : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
@@ -125,7 +126,7 @@ border-white shadow-xs"
 
         {/* Participants toggle */}
          <button
-          onClick={ontoggleParticipants}
+          onClick={onToggleParticipants}
           className={`relative p-3.5 rounded-2xl transition-all cursor-pointer border ${
             isParticipantsOpen
               ? "bg-primary text-white border-primary shadow-md shadow-primary/20"

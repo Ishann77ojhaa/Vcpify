@@ -23,7 +23,7 @@ export const useChat = (_roomId, user) =>{
     [user]
    );
 
-   const toogleChat = useCallback(()=>{
+   const toggleChat = useCallback(()=>{
     setIsChatOpen((prev)=>{
         if(!prev) setUnreadCount(0);
         return !prev;
@@ -35,6 +35,6 @@ export const useChat = (_roomId, user) =>{
     sendMessage,
     unreadCount,
     isChatOpen,
-    toogleChat
+    toggleChat
    }
 }
