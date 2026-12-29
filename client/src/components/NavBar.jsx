@@ -1,10 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
 import { dummyUser } from "../assets/asset";
 import { AstroidIcon, HistoryIcon, LayoutDashboardIcon } from "lucide-react";
-import { UserButton } from "@clerk/react";
+import { UserButton, useUser } from "@clerk/react";
 
 const NavBar = () => {
-  const { isSignedIn, user } = { user: dummyUser, isSignedIn: true };
+  const { isSignedIn, user } = useUser();
   const location = useLocation();
   const userName =
     user?.fullName ||
